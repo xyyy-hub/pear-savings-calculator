@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pear Ticketing Savings Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pear-lime: #b8f76b;
+      --pear-lime-dark: #8dd63d;
+      --pear-ink: #0d0d0d;
+      --muted: #4b5563;
+      --border: rgba(0, 0, 0, 0.06);
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 15% 20%, #dfff9b 0%, #b8f76b 45%, #a7ef55 75%, #9fe84a 100%);
+      color: var(--pear-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .shell {
+      width: min(1080px, 100%);
+      background: rgba(255, 255, 255, 0.9);
+      padding: 32px;
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(6px);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--pear-ink);
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .brand .mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 18px;
+      background: var(--pear-ink);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .brand .mark::before {
+      content: '';
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      background: var(--pear-lime);
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    }
+    .tagline {
+      color: var(--pear-ink);
+      margin: 6px 0 0;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+    .stack {
+      display: grid;
+      gap: 18px;
+    }
+    .panel {
+      background: #f8ffe6;
+      border-radius: 24px;
+      padding: 24px;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      color: var(--pear-ink);
+    }
+    .slider-row {
+      margin: 18px 0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .slider-row label {
+      flex: 0 0 200px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .slider-row .control {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .slider-row input[type="range"] {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 10px;
+      background: linear-gradient(90deg, var(--pear-lime), var(--pear-lime-dark));
+      border-radius: 999px;
+      outline: none;
+      position: relative;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.12);
+    }
+    .slider-row input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--pear-ink);
+      box-shadow: 0 8px 16px rgba(13, 13, 13, 0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .slider-row input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--pear-ink);
+      box-shadow: 0 8px 16px rgba(13, 13, 13, 0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .slider-row input[type="range"]::-webkit-slider-thumb:hover,
+    .slider-row input[type="range"]::-moz-range-thumb:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(13, 13, 13, 0.25);
+    }
+    .slider-value {
+      min-width: 88px;
+      padding: 8px 12px;
+      background: #e9ffd3;
+      color: var(--pear-ink);
+      border-radius: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .highlight {
+      background: var(--pear-ink);
+      color: #fff;
+      border-radius: 20px;
+      padding: 24px;
+      display: grid;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .highlight small {
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      color: var(--pear-lime);
+    }
+    .highlight .amount {
+      font-size: clamp(36px, 5vw, 52px);
+      font-weight: 800;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .highlight .amount span {
+      color: var(--pear-lime);
+    }
+    .subgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .stat {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .stat .label { color: #d1d5db; font-size: 12px; letter-spacing: 0.5px; }
+    .stat .value { margin-top: 6px; font-size: 20px; font-weight: 700; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.08);
+      color: var(--pear-ink);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .microcopy {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+      .slider-row { flex-direction: column; align-items: flex-start; }
+      .slider-row label { width: 100%; }
+      .slider-row .control { width: 100%; }
+      .shell { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <div class="brand">
+          <div class="mark"></div>
+          <span>PEAR</span>
+        </div>
+        <div class="tagline">Calculate how much you keep by waiving 6.5% in fees.</div>
+      </div>
+      <div class="pill">Real-time · Mobile friendly · Sales-ready</div>
+    </header>
+
+    <div class="stack">
+      <section class="highlight">
+        <div>
+          <small>Estimated impact</small>
+          <div class="amount" id="monthlySavings">$0 <span>saved / month</span></div>
+        </div>
+        <div class="subgrid">
+          <div class="stat">
+            <div class="label">Annual savings</div>
+            <div class="value" id="annualSavings">$0</div>
+          </div>
+          <div class="stat">
+            <div class="label">Standard platform fees / month</div>
+            <div class="value" id="standardCost">$0</div>
+          </div>
+          <div class="stat">
+            <div class="label">Pear fees / month</div>
+            <div class="value" id="pearCost">$0</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Adjust your assumptions</h2>
+        <div class="slider-row">
+          <label for="eventsPerMonth">Number of Events per Month</label>
+          <div class="control">
+            <input id="eventsPerMonth" type="range" min="1" max="10" step="1" value="4">
+            <div class="slider-value" id="eventsValue">4</div>
+          </div>
+        </div>
+        <div class="slider-row">
+          <label for="ticketPrice">Average Ticket Price</label>
+          <div class="control">
+            <input id="ticketPrice" type="range" min="5" max="100" step="5" value="35">
+            <div class="slider-value" id="priceValue">$35</div>
+          </div>
+        </div>
+        <div class="slider-row">
+          <label for="eventSize">Average Event Size</label>
+          <div class="control">
+            <input id="eventSize" type="range" min="300" max="1000" step="100" value="500">
+            <div class="slider-value" id="sizeValue">500</div>
+          </div>
+        </div>
+        <div class="microcopy" id="monthlyCopy">Savings update as you adjust the sliders.</div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const eventsPerMonthEl = document.getElementById('eventsPerMonth');
+    const ticketPriceEl = document.getElementById('ticketPrice');
+    const eventSizeEl = document.getElementById('eventSize');
+
+    const eventsValueEl = document.getElementById('eventsValue');
+    const priceValueEl = document.getElementById('priceValue');
+    const sizeValueEl = document.getElementById('sizeValue');
+
+    const monthlySavingsEl = document.getElementById('monthlySavings');
+    const annualSavingsEl = document.getElementById('annualSavings');
+    const standardCostEl = document.getElementById('standardCost');
+    const pearCostEl = document.getElementById('pearCost');
+    const monthlyCopyEl = document.getElementById('monthlyCopy');
+
+    const currency = (value) =>
+      value.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+
+    let lastMonthly = 0;
+
+    function animateNumber(el, start, end, formatter = (v) => v) {
+      const duration = 320;
+      const startTime = performance.now();
+      function step(now) {
+        const progress = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const value = Math.round(start + (end - start) * eased);
+        el.textContent = formatter(value);
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function updateValues() {
+      const events = Number(eventsPerMonthEl.value);
+      const price = Number(ticketPriceEl.value);
+      const size = Number(eventSizeEl.value);
+
+      eventsValueEl.textContent = events;
+      priceValueEl.textContent = `$${price}`;
+      sizeValueEl.textContent = size;
+
+      const savingsPerTicket = price * 0.065;
+      const monthlySavings = Math.round(savingsPerTicket * size * events);
+      const annualSavings = monthlySavings * 12;
+
+      const standardPerTicket = 1 + price * 0.10;
+      const pearPerTicket = 1 + price * 0.035;
+      const standardMonthly = Math.round(standardPerTicket * size * events);
+      const pearMonthly = Math.round(pearPerTicket * size * events);
+
+      animateNumber(monthlySavingsEl, lastMonthly, monthlySavings, (v) => `${currency(v)} saved / month`);
+      annualSavingsEl.textContent = currency(annualSavings);
+      standardCostEl.textContent = currency(standardMonthly);
+      pearCostEl.textContent = currency(pearMonthly);
+
+      monthlyCopyEl.textContent = `With ${events} event${events > 1 ? 's' : ''} of ${size} attendees at $${price}, waiving 6.5% saves you ${currency(monthlySavings)} every month.`;
+
+      lastMonthly = monthlySavings;
+    }
+
+    [eventsPerMonthEl, ticketPriceEl, eventSizeEl].forEach((input) => {
+      input.addEventListener('input', updateValues);
+    });
+
+    updateValues();
+  </script>
+</body>
+</html>
+
